@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Print or Download 'Recipe Title'</title>
+  <style>
+    body {display:flex;align-items:top;justify-content:center;height:100vh;margin:0;font-family:Times New Roman, serif;}
+    .box{ text-align:center;}
+    button{margin-top:12px;padding:6px 10px}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Recipe Preview</h2>
+    <iframe src="media/Recipe Title Goes Here.pdf" width="100%" height="600px" style="border: none;" title="Embedded PDF Viewer">
+    This browser does not support PDFs. Please download the PDF to view it: <a href="your_document.pdf">Download PDF</a>
+</iframe>
+    <img src="image_path.jpg" alt="Preview of Recipe in printable PDF format">
+    <br/>
+    <button onclick="window.close()">Cancel</button>
+    <select name="save-method" id="save-method">
+        <option value="print as PDF">Print as PDF</option>
+        <option value="download">Download</option>
+    </select>
+    if selected == "print as PDF" {
+        <button onclick="window.alert('Download functionality coming soon!')">Download Recipe</button>
+    }
+    else if selected == "download" {
+        <button onclick="window.print()">Print Recipe</button>
+    }
+  </div>
+</body>
+</html>
