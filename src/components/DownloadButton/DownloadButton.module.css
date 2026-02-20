@@ -1,3 +1,26 @@
 /* DownloadButton styles — Owner: Tina Carter */
 .downloadButton {
 }
+/*print formating will be based on UI Recipe tiles sections
+  NEED TO: 
+  * ignore PRINT BUTTON, BACKBUTTON, NAV-BAR, etc.
+  * ingore web-readability margins (i.e. shrink margins)
+  * print RECIPE TITLE in large with AUTHOR NAME, if possible
+  * print RECIPE INGREDIENTS in smaller font, list, indented
+  * print REVIPE INSTRUCTIONS in same smaller font, in ordered list
+  MIGHT WANT:
+  * automatically close print window after print is complete
+    > window.addEventListener("afterprint", () => self.close); //JS
+  * print RECIPE DESCRIPTION in smaller font, maybe italics (after RECIPE TITLE, before INGREDIENTS)
+  * have WITH IMAGE(s) and WITHOUT IMAGE(s) options for printing
+    ^^ this probably(?) isn't something to be done in print css formating
+*/
+@media print {
+  body {
+    display: block;
+  }
+  @page {
+    size: letter;
+    margin: 1in;
+  }
+}
