@@ -6,6 +6,7 @@ function SearchPage() {
     <div>
       <h1>Search Recipes</h1>
       <p>SearchPage placeholder — will contain SearchForm and RecipeGrid</p>
+      <button onClick={() => print()}>Save Recipe</button>
     </div>
   )
 }
