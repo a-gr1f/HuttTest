@@ -1,8 +1,8 @@
 /* Navbar styles — Owner: Patrick Rucker */
 .navbar {
 }
+
+.noprint { display:block;}
 @media print {
-           .noprint {
-              visibility: hidden;
-           }
-        }
+    .noprint {display: none !important;}
+}
