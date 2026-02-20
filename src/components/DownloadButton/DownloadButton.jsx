@@ -2,6 +2,9 @@
 // PDF download and print functionality for individual recipes
 // Renders on each RecipeTile
 
+//      <button onClick={() => print()}>Save Recipe</button>
+
+
 import styles from './DownloadButton.module.css'
 
 function DownloadButton() {
