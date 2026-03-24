@@ -94,6 +94,11 @@ function RecipeTile({recipe}) {
     setImageError(true); // Update state to indicate an image error occurred
   };
 
+  //SCRUM-78: If an image loads too slowly, stop trying to load image and show error image instead.
+  const handleImageLoad = (e) => {
+    
+  } 
+
   return (
 
     <>
