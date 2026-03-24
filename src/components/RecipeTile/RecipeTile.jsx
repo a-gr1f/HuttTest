@@ -24,6 +24,8 @@ function RecipeTile({recipe}) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [timer, setTimer] = useState("00"); // in seconds?
+  const [imageLoading, setImageLoading] = useState(true);
   // SCRUM-79/80/86: Validation previously lived here (ValidationCheck) but
   // called setRecipes() during render, causing an infinite re-render loop.
   // Validation is now handled in RecipeContext.fetchRecipes() before recipes
@@ -86,6 +88,7 @@ function RecipeTile({recipe}) {
   //SCRUM-74: Error handling for missing/invalid images. If the image fails to load, hide default broken image icon.
   //SCRUP-75: Error handling for missing/invalid images. (overwrites SCRUM-74) If the image fails to load, replace it with an error image but maintain the original image's dimensions.
   const handleImageError = (e) => {
+    setImageLoading(false); // Stop loading state if image fails to load
     const width = e.currentTarget.style.width;
     const height = e.currentTarget.style.height;
     e.currentTarget.src = errorImage; // Set to custom error image
@@ -95,8 +98,12 @@ function RecipeTile({recipe}) {
   };
 
   //SCRUM-78: If an image loads too slowly, stop trying to load image and show error image instead.
-  const handleImageLoad = (e) => {
+  const startTimer = (e) => {
     
+  }
+  const handleImageLoad = (e) => {
+
+    setImageLoading(false); // Stop loading state when image loads successfully
   } 
 
   return (
