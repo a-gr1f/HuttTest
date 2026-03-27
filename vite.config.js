@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/HuttsPantryCook/',
   plugins: [react()],
   test: {
     environment: 'jsdom',        // simulate a browser DOM for React components

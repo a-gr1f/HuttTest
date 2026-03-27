@@ -9,6 +9,30 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    <script type="dev" src="/package.json"></script>
+
+    <!-- Local dev trigger button (posts to local trigger server) -->
+    <div style="position:fixed;bottom:12px;right:12px;z-index:9999;">
+      <button id="start-dev-btn" style="padding:8px 12px;border-radius:6px;background:#1976d2;color:#fff;border:none;cursor:pointer;">Start Dev Server</button>
+    </div>
+    <script>
+      document.getElementById('start-dev-btn').addEventListener('click', async () => {
+        const secret = prompt('Enter DEV trigger secret (must match DEV_TRIGGER_SECRET):')
+        if (!secret) return
+        try {
+          const res = await fetch('http://127.0.0.1:4000/start-dev', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-dev-secret': secret
+            },
+            body: JSON.stringify({})
+          })
+          const json = await res.json()
+          alert(JSON.stringify(json))
+        } catch (err) {
+          alert('Request failed: ' + err.message)
+        }
+      })
+    </script>
   </body>
 </html>
